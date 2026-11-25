@@ -31,6 +31,10 @@ function App() {
     setNewTaskTitle("");
   };
 
+  const handleDeleteTask = (taskId) => {
+    setTasks(tasks.filter((task) => task.id !== taskId));
+  };
+
   return (
     <div className="h-screen w-full bg-slate-900 text-white flex flex-col font-sans">
       <header className="p-4 border-b border-slate-700 bg-slate-900/50 flex justify-between items-center">
@@ -78,8 +82,14 @@ function App() {
                   {columnTasks.map((task) => (
                     <div
                       key={task.id}
-                      className="bg-slate-700 p-4 rounded-lg shadow-sm border border-slate-600 cursor-pointer hover:border-slate-500 transition-colors">
+                      className="group bg-slate-700 p-4 rounded-lg shadow-sm border border-slate-600 hover:border-slate-500 transition-colors flex items-start justify-between gap-2">
                       <p className="text-sm">{task.title}</p>
+
+                      <button
+                        onClick={() => handleDeleteTask(task.id)}
+                        aria-label="Delete task"
+                        className="text-slate-400 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-xs font-bold px-1 shrink-0">✕
+                      </button>
                     </div>
                   ))}
                 </div>
