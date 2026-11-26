@@ -82,7 +82,7 @@ function App() {
                   {columnTasks.map((task) => (
                     <div
                       key={task.id}
-                      className=" group bg-slate-700 p-4 rounded-lg shadow-sm border border-slate-600 cursor-pointer hover:border-slate-500 transition-colors flex items-start justify-between gap-2">
+                     className="group bg-slate-700 p-4 rounded-lg shadow-sm border border-slate-600 hover:border-slate-500 transition-colors flex items-start justify-between gap-2">
                       <p className="text-sm">{task.title}</p>
 
                       <button
