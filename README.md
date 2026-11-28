@@ -62,4 +62,4 @@ kanso/
 
 ## License
 
-This project is protected under the terms specified in the `LICENSE` file.
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](./LICENSE) file for details.
