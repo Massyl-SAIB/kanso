@@ -29,6 +29,7 @@ function App() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     } catch {
+        // Ignore les erreurs si le stockage est plein ou bloqué par le navigateur
     }
   }, [tasks]);
 
