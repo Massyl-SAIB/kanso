@@ -1,0 +1,30 @@
+import TaskCard from './TaskCard';
+
+function Column({ column, tasks, prevColumn, nextColumn, onEditTask, onDeleteTask, onMoveTask }) {
+  return (
+    <div className="w-80 shrink-0 bg-slate-800 rounded-xl p-4 flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <h2 className="font-semibold text-slate-300">{column.title}</h2>
+        <span className="bg-slate-700 text-slate-300 text-xs font-bold px-2 py-1 rounded">
+          {tasks.length}
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3 min-h-[150px]">
+        {tasks.map((task) => (
+          <TaskCard
+            key={task.id}
+            task={task}
+            prevColumn={prevColumn}
+            nextColumn={nextColumn}
+            onEditTask={onEditTask}
+            onDeleteTask={onDeleteTask}
+            onMoveTask={onMoveTask}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default Column;
