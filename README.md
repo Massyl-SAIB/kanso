@@ -58,7 +58,7 @@ kanso/
 
 - **Branching Strategy:** Isolated feature, refactor, style, and documentation branches merged via Pull Requests.
 - **Continuous Integration:** Every push and Pull Request to `main` triggers an automated GitHub Actions check (`npm ci`, ESLint, and Vite build).
-- **Versioning:** Follows Semantic Versioning (`SemVer`) milestones from `v0.1.0` to `v1.0.0`.
+- **Versioning:** Follows Semantic Versioning (`SemVer`) milestones from `v0.1.0` to `v1.0.1`.
 
 ## License
 

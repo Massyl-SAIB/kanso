@@ -15,7 +15,7 @@ function Header({ onAddTask }) {
     <header className="p-4 border-b border-slate-700 bg-slate-900/50 flex justify-between items-center">
       <h1 className="text-2xl font-bold text-slate-100">Kanso</h1>
       <span className="text-xs font-mono font-medium bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-full">
-            v1.0.0
+            v1.0.1
       </span>
 
       <form onSubmit={handleSubmit} className="flex gap-2">

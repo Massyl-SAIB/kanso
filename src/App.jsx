@@ -1,31 +1,25 @@
-import { useState, useEffect } from "react";
-import Header from "./components/Header";
-import Column from "./components/Column";
+import { useState, useEffect } from 'react';
+import Header from './components/Header';
+import Column from './components/Column';
 
-const STORAGE_KEY = "kanso-tasks";
-
-const DEFAULT_TASKS = [
-  { id: 1, title: "Set up GitHub repository", status: "done" },
-  { id: 2, title: "Design static board layout", status: "done" },
-  { id: 3, title: "Implement dynamic React state", status: "in-progress" },
-];
+const STORAGE_KEY = 'kanso-board-tasks';
 
 const COLUMNS = [
-  { id: "todo", title: "To Do" },
-  { id: "in-progress", title: "In Progress" },
-  { id: "done", title: "Done" },
+  { id: 'todo', title: 'To Do' },
+  { id: 'in-progress', title: 'In Progress' },
+  { id: 'done', title: 'Done' },
 ];
 
 function App() {
   const [tasks, setTasks] = useState(() => {
     try {
       const savedTasks = localStorage.getItem(STORAGE_KEY);
-      if (!savedTasks) return DEFAULT_TASKS;
+      if (!savedTasks) return [];
 
       const parsed = JSON.parse(savedTasks);
-      return Array.isArray(parsed) ? parsed : DEFAULT_TASKS;
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      return DEFAULT_TASKS;
+      return [];
     }
   });
 
@@ -41,7 +35,7 @@ function App() {
     const newTask = {
       id: Date.now(),
       title,
-      status: "todo",
+      status: 'todo',
     };
 
     setTasks([...tasks, newTask]);
@@ -54,16 +48,16 @@ function App() {
   const handleEditTask = (taskId, newTitle) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, title: newTitle } : task,
-      ),
+        task.id === taskId ? { ...task, title: newTitle } : task
+      )
     );
   };
 
   const handleMoveTask = (taskId, newStatus) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, status: newStatus } : task,
-      ),
+        task.id === taskId ? { ...task, status: newStatus } : task
+      )
     );
   };
 
@@ -72,11 +66,9 @@ function App() {
       <Header onAddTask={handleAddTask} />
 
       <main className="flex-1 overflow-x-auto p-6">
-        <div className="flex gap-6 h-full items-start">
+        <div className="flex gap-6 h-full items-start w-fit mx-auto">
           {COLUMNS.map((column, colIndex) => {
-            const columnTasks = tasks.filter(
-              (task) => task.status === column.id,
-            );
+            const columnTasks = tasks.filter((task) => task.status === column.id);
 
             return (
               <Column
