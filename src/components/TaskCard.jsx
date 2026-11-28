@@ -1,6 +1,13 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-function TaskCard({ task, prevColumn, nextColumn, onEditTask, onDeleteTask, onMoveTask }) {
+function TaskCard({
+  task,
+  prevColumn,
+  nextColumn,
+  onEditTask,
+  onDeleteTask,
+  onMoveTask,
+}) {
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(task.title);
 
@@ -16,7 +23,7 @@ function TaskCard({ task, prevColumn, nextColumn, onEditTask, onDeleteTask, onMo
 
   const handleSave = (e) => {
     e.preventDefault();
-    if (editTitle.trim() === '') {
+    if (editTitle.trim() === "") {
       cancelEditing();
       return;
     }
@@ -35,7 +42,7 @@ function TaskCard({ task, prevColumn, nextColumn, onEditTask, onDeleteTask, onMo
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Escape') cancelEditing();
+              if (e.key === "Escape") cancelEditing();
             }}
             autoFocus
             className="bg-slate-800 border border-blue-500 rounded px-2 py-1 text-sm text-white focus:outline-none w-full"

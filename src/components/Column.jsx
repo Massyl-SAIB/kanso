@@ -1,6 +1,14 @@
-import TaskCard from './TaskCard';
+import TaskCard from "./TaskCard";
 
-function Column({ column, tasks, prevColumn, nextColumn, onEditTask, onDeleteTask, onMoveTask }) {
+function Column({
+  column,
+  tasks,
+  prevColumn,
+  nextColumn,
+  onEditTask,
+  onDeleteTask,
+  onMoveTask,
+}) {
   return (
     <div className="w-80 shrink-0 bg-slate-800 rounded-xl p-4 flex flex-col gap-4">
       <div className="flex items-center justify-between">
@@ -11,17 +19,23 @@ function Column({ column, tasks, prevColumn, nextColumn, onEditTask, onDeleteTas
       </div>
 
       <div className="flex flex-col gap-3 min-h-[150px]">
-        {tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            prevColumn={prevColumn}
-            nextColumn={nextColumn}
-            onEditTask={onEditTask}
-            onDeleteTask={onDeleteTask}
-            onMoveTask={onMoveTask}
-          />
-        ))}
+        {tasks.length === 0 ? (
+          <div className="flex-1 flex items-center justify-center border border-dashed border-slate-700 rounded-lg p-6">
+            <p className="text-xs text-slate-500">No tasks yet</p>
+          </div>
+        ) : (
+          tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              prevColumn={prevColumn}
+              nextColumn={nextColumn}
+              onEditTask={onEditTask}
+              onDeleteTask={onDeleteTask}
+              onMoveTask={onMoveTask}
+            />
+          ))
+        )}
       </div>
     </div>
   );

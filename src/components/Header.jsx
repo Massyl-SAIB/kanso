@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 function Header({ onAddTask }) {
-  const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [newTaskTitle, setNewTaskTitle] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (newTaskTitle.trim() === '') return;
+    if (newTaskTitle.trim() === "") return;
 
     onAddTask(newTaskTitle.trim());
-    setNewTaskTitle('');
+    setNewTaskTitle("");
   };
 
   return (
