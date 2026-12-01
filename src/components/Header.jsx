@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 function Header({ onAddTask }) {
-  const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [newTaskTitle, setNewTaskTitle] = useState("");
+  const [priority, setPriority] = useState("medium");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (newTaskTitle.trim() === '') return;
+    if (newTaskTitle.trim() === "") return;
 
-    onAddTask(newTaskTitle.trim());
-    setNewTaskTitle('');
+    onAddTask(newTaskTitle.trim(), priority);
+    setNewTaskTitle("");
+    setPriority("medium");
   };
 
   return (
@@ -25,17 +27,19 @@ function Header({ onAddTask }) {
             KANSO
           </h1>
           <span className="text-[10px] font-medium tracking-[0.22em] text-slate-400 uppercase mt-1">
-            Simplicity & Flow
+            Simplicity &amp; Flow
           </span>
         </div>
 
         <span className="text-xs font-mono font-medium bg-slate-800 text-slate-400 border border-slate-700 px-2.5 py-0.5 rounded-full">
-          v1.1.0
+          v1.2.0
         </span>
       </div>
 
-      {/* Formulaire d'ajout */}
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 w-full sm:w-auto">
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 w-full sm:w-auto"
+      >
         <input
           type="text"
           value={newTaskTitle}
@@ -43,6 +47,18 @@ function Header({ onAddTask }) {
           placeholder="What needs to be done?"
           className="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 flex-1 sm:w-64 transition-colors"
         />
+
+        <select
+          value={priority}
+          onChange={(e) => setPriority(e.target.value)}
+          aria-label="Task priority"
+          className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
         <button
           type="submit"
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer shrink-0"

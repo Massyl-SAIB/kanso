@@ -1,13 +1,14 @@
-import { useState, useEffect } from 'react';
-import Header from './components/Header';
-import Column from './components/Column';
+import { useState, useEffect } from "react";
+import Header from "./components/Header";
+import Column from "./components/Column";
 
-const STORAGE_KEY = 'kanso-board-tasks';
+const STORAGE_KEY = "kanso-board-tasks";
+const VALID_PRIORITIES = ["low", "medium", "high"];
 
 const COLUMNS = [
-  { id: 'todo', title: 'To Do' },
-  { id: 'in-progress', title: 'In Progress' },
-  { id: 'done', title: 'Done' },
+  { id: "todo", title: "To Do" },
+  { id: "in-progress", title: "In Progress" },
+  { id: "done", title: "Done" },
 ];
 
 function App() {
@@ -17,7 +18,14 @@ function App() {
       if (!savedTasks) return [];
 
       const parsed = JSON.parse(savedTasks);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+
+      return parsed.map((task) => ({
+        ...task,
+        priority: VALID_PRIORITIES.includes(task.priority)
+          ? task.priority
+          : "medium",
+      }));
     } catch {
       return [];
     }
@@ -31,11 +39,12 @@ function App() {
     }
   }, [tasks]);
 
-  const handleAddTask = (title) => {
+  const handleAddTask = (title, priority = "medium") => {
     const newTask = {
       id: Date.now(),
       title,
-      status: 'todo',
+      status: "todo",
+      priority,
     };
 
     setTasks([...tasks, newTask]);
@@ -48,16 +57,24 @@ function App() {
   const handleEditTask = (taskId, newTitle) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, title: newTitle } : task
-      )
+        task.id === taskId ? { ...task, title: newTitle } : task,
+      ),
     );
   };
 
   const handleMoveTask = (taskId, newStatus) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, status: newStatus } : task
-      )
+        task.id === taskId ? { ...task, status: newStatus } : task,
+      ),
+    );
+  };
+
+  const handleUpdatePriority = (taskId, newPriority) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId ? { ...task, priority: newPriority } : task,
+      ),
     );
   };
 
@@ -68,7 +85,9 @@ function App() {
       <main className="flex-1 overflow-x-auto p-6">
         <div className="flex gap-6 h-full items-start w-fit mx-auto">
           {COLUMNS.map((column, colIndex) => {
-            const columnTasks = tasks.filter((task) => task.status === column.id);
+            const columnTasks = tasks.filter(
+              (task) => task.status === column.id,
+            );
 
             return (
               <Column
@@ -80,6 +99,7 @@ function App() {
                 onEditTask={handleEditTask}
                 onDeleteTask={handleDeleteTask}
                 onMoveTask={handleMoveTask}
+                onUpdatePriority={handleUpdatePriority}
               />
             );
           })}
