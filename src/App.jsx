@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Header from "./components/Header";
+import BoardToolbar from "./components/BoardToolbar";
 import Column from "./components/Column";
 
 const STORAGE_KEY = "kanso-board-tasks";
@@ -30,6 +31,8 @@ function App() {
       return [];
     }
   });
+
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     try {
@@ -78,14 +81,39 @@ function App() {
     );
   };
 
+  const handleClearDone = () => {
+    setTasks(tasks.filter((task) => task.status !== "done"));
+  };
+
+
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter((task) => task.status === "done").length;
+  const progressPercentage =
+    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const isFiltering = normalizedQuery !== "";
+  const filteredTasks = isFiltering
+    ? tasks.filter((task) => task.title.toLowerCase().includes(normalizedQuery))
+    : tasks;
+
   return (
     <div className="h-screen w-full bg-slate-900 text-white flex flex-col font-sans">
       <Header onAddTask={handleAddTask} />
 
+      <BoardToolbar
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        totalTasks={totalTasks}
+        completedTasks={completedTasks}
+        progressPercentage={progressPercentage}
+        onClearDone={handleClearDone}
+      />
+
       <main className="flex-1 overflow-x-auto p-6">
         <div className="flex gap-6 h-full items-start w-fit mx-auto">
           {COLUMNS.map((column, colIndex) => {
-            const columnTasks = tasks.filter(
+            const columnTasks = filteredTasks.filter(
               (task) => task.status === column.id,
             );
 
@@ -96,6 +124,7 @@ function App() {
                 tasks={columnTasks}
                 prevColumn={COLUMNS[colIndex - 1]}
                 nextColumn={COLUMNS[colIndex + 1]}
+                isFiltering={isFiltering}
                 onEditTask={handleEditTask}
                 onDeleteTask={handleDeleteTask}
                 onMoveTask={handleMoveTask}
