@@ -5,6 +5,7 @@ function Column({
   tasks,
   prevColumn,
   nextColumn,
+  isFiltering,
   onEditTask,
   onDeleteTask,
   onMoveTask,
@@ -24,7 +25,7 @@ function Column({
       <div className="flex flex-col gap-3 min-h-[150px]">
         {tasks.length === 0 ? (
           <div className="flex-1 flex items-center justify-center border border-dashed border-slate-700 rounded-lg p-6 text-xs text-slate-500">
-            No tasks yet
+            {isFiltering ? "No matching tasks" : "No tasks yet"}
           </div>
         ) : (
           tasks.map((task) => (
