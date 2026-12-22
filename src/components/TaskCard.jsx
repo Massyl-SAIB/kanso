@@ -1,27 +1,27 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 const PRIORITY_CONFIG = {
   low: {
-    label: "Low",
-    borderClass: "border-l-emerald-500",
-    badgeClass:"bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40",
+    label: 'Low',
+    border: 'border-l-[#46D9A6]',
+    badge: 'text-[#7BE8C0] bg-[#46D9A6]/[0.14] border-[#46D9A6]/30',
   },
   medium: {
-    label: "Medium",
-    borderClass: "border-l-amber-500",
-    badgeClass:"bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40",
+    label: 'Medium',
+    border: 'border-l-[#FFC247]',
+    badge: 'text-[#FFD278] bg-[#FFC247]/[0.15] border-[#FFC247]/30',
   },
   high: {
-    label: "High",
-    borderClass: "border-l-rose-500",
-    badgeClass:"bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/40",
+    label: 'High',
+    border: 'border-l-[#FF6B74]',
+    badge: 'text-[#FF9AA0] bg-[#FF6B74]/[0.15] border-[#FF6B74]/30',
   },
 };
 
 const NEXT_PRIORITY = {
-  low: "medium",
-  medium: "high",
-  high: "low",
+  low: 'medium',
+  medium: 'high',
+  high: 'low',
 };
 
 function TaskCard({
@@ -36,7 +36,7 @@ function TaskCard({
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(task.title);
 
-  const currentPriority = PRIORITY_CONFIG[task.priority] ? task.priority : "medium";
+  const currentPriority = PRIORITY_CONFIG[task.priority] ? task.priority : 'medium';
   const priorityStyle = PRIORITY_CONFIG[currentPriority];
 
   const startEditing = () => {
@@ -51,7 +51,7 @@ function TaskCard({
 
   const handleSave = (e) => {
     e.preventDefault();
-    if (editTitle.trim() === "") {
+    if (editTitle.trim() === '') {
       cancelEditing();
       return;
     }
@@ -66,7 +66,7 @@ function TaskCard({
 
   return (
     <div
-      className={`group bg-slate-700/90 p-4 rounded-lg shadow-sm border border-slate-600/80 border-l-4 ${priorityStyle.borderClass} hover:border-slate-500 transition-colors`}
+      className={`group p-4 rounded-[12px] border border-l-[3px] ${priorityStyle.border} transition-all duration-200 hover:-translate-y-0.5 bg-white/[0.06] hover:bg-white/[0.09] border-white/[0.08] hover:border-[#7B93FF]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_6px_16px_-6px_rgba(0,0,0,0.5)]`}
     >
       {isEditing ? (
         <form onSubmit={handleSave} className="flex flex-col gap-2">
@@ -75,22 +75,22 @@ function TaskCard({
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Escape") cancelEditing();
+              if (e.key === 'Escape') cancelEditing();
             }}
             autoFocus
-            className="bg-slate-800 border border-blue-500 rounded px-2.5 py-1.5 text-sm text-white focus:outline-none w-full"
+            className="border rounded-[10px] px-2.5 py-1.5 text-sm w-full transition-all duration-200 focus:outline-none focus:ring-2 bg-white/[0.05] border-white/[0.12] text-[#E9EDF8] focus:border-[#7B93FF] focus:ring-[#7B93FF]/30"
           />
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={cancelEditing}
-              className="text-xs text-slate-300 hover:text-white px-2 py-1 cursor-pointer"
+              className="text-xs font-semibold px-2.5 py-1 rounded-[10px] border cursor-pointer transition-colors duration-200 text-[#9099B8] border-white/[0.12] hover:text-[#E9EDF8] hover:bg-white/[0.06]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="text-xs bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded font-medium cursor-pointer"
+              className="text-xs font-semibold px-2.5 py-1 rounded-[10px] cursor-pointer transition-colors duration-200 bg-[#6B84F8] hover:bg-[#7E95FF] text-[#070B1E]"
             >
               Save
             </button>
@@ -104,23 +104,24 @@ function TaskCard({
               onClick={handleCyclePriority}
               title="Click to change priority"
               aria-label={`Priority: ${priorityStyle.label}. Click to cycle priority.`}
-              className={`text-[11px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded border cursor-pointer transition-opacity hover:opacity-80 ${priorityStyle.badgeClass}`}
+              className={`inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide uppercase px-2.5 py-0.5 rounded-full border cursor-pointer transition-opacity duration-200 hover:opacity-85 ${priorityStyle.badge}`}
             >
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
               {priorityStyle.label}
             </button>
 
-            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 shrink-0">
               <button
                 onClick={startEditing}
                 aria-label="Edit task"
-                className="text-slate-400 hover:text-blue-400 cursor-pointer text-xs p-1 rounded hover:bg-slate-600/60 transition-colors"
+                className="cursor-pointer text-xs p-1 rounded-[8px] transition-colors duration-200 text-[#9099B8] hover:text-[#8FA3FF] hover:bg-white/[0.08]"
               >
                 ✎
               </button>
               <button
                 onClick={() => onDeleteTask(task.id)}
                 aria-label="Delete task"
-                className="text-slate-400 hover:text-red-400 cursor-pointer text-xs font-bold p-1 rounded hover:bg-slate-600/60 transition-colors"
+                className="cursor-pointer text-xs font-bold p-1 rounded-[8px] transition-colors duration-200 text-[#9099B8] hover:text-[#FF8A93] hover:bg-[#FF6B74]/[0.15]"
               >
                 ✕
               </button>
@@ -130,17 +131,17 @@ function TaskCard({
           <p
             onDoubleClick={startEditing}
             title="Double-click to edit"
-            className="text-sm text-slate-100 leading-relaxed break-words cursor-text"
+            className="text-sm font-medium leading-relaxed break-words cursor-text"
           >
             {task.title}
           </p>
 
-          <div className="flex items-center justify-between pt-2.5 mt-3 border-t border-slate-600/50">
+          <div className="flex items-center justify-between pt-2.5 mt-3 border-t border-white/[0.08]">
             {prevColumn ? (
               <button
                 onClick={() => onMoveTask(task.id, prevColumn.id)}
                 aria-label={`Move to ${prevColumn.title}`}
-                className="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="text-xs px-1.5 py-0.5 rounded-[8px] cursor-pointer transition-colors duration-200 text-[#9099B8] hover:text-[#E9EDF8] hover:bg-white/[0.06]"
               >
                 ← {prevColumn.title}
               </button>
@@ -152,7 +153,7 @@ function TaskCard({
               <button
                 onClick={() => onMoveTask(task.id, nextColumn.id)}
                 aria-label={`Move to ${nextColumn.title}`}
-                className="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="text-xs px-1.5 py-0.5 rounded-[8px] cursor-pointer transition-colors duration-200 text-[#9099B8] hover:text-[#E9EDF8] hover:bg-white/[0.06]"
               >
                 {nextColumn.title} →
               </button>
