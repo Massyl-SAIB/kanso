@@ -24,6 +24,7 @@ function App() {
       return parsed.map((task) => ({
         ...task,
         priority: VALID_PRIORITIES.includes(task.priority) ? task.priority : 'medium',
+        subtasks: Array.isArray(task.subtasks) ? task.subtasks : [],
       }));
     } catch {
       return [];
@@ -46,6 +47,7 @@ function App() {
       title,
       status: 'todo',
       priority,
+      subtasks: [],
     };
 
     setTasks([...tasks, newTask]);
@@ -75,6 +77,54 @@ function App() {
     setTasks(
       tasks.map((task) =>
         task.id === taskId ? { ...task, priority: newPriority } : task
+      )
+    );
+  };
+
+  const handleAddSubtask = (taskId, subtaskTitle) => {
+    const newSubtask = {
+      id: Date.now(),
+      title: subtaskTitle,
+      completed: false,
+    };
+
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId
+          ? { ...task, subtasks: [...task.subtasks, newSubtask] }
+          : task
+      )
+    );
+  };
+
+  const handleToggleSubtask = (taskId, subtaskId) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              subtasks: task.subtasks.map((subtask) =>
+                subtask.id === subtaskId
+                  ? { ...subtask, completed: !subtask.completed }
+                  : subtask
+              ),
+            }
+          : task
+      )
+    );
+  };
+
+  const handleDeleteSubtask = (taskId, subtaskId) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              subtasks: task.subtasks.filter(
+                (subtask) => subtask.id !== subtaskId
+              ),
+            }
+          : task
       )
     );
   };
@@ -126,6 +176,9 @@ function App() {
                 onDeleteTask={handleDeleteTask}
                 onMoveTask={handleMoveTask}
                 onUpdatePriority={handleUpdatePriority}
+                onAddSubtask={handleAddSubtask}
+                onToggleSubtask={handleToggleSubtask}
+                onDeleteSubtask={handleDeleteSubtask}
               />
             );
           })}

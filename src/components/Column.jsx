@@ -10,6 +10,9 @@ function Column({
   onDeleteTask,
   onMoveTask,
   onUpdatePriority,
+  onAddSubtask,
+  onToggleSubtask,
+  onDeleteSubtask,
 }) {
   return (
     <div className="w-80 shrink-0 rounded-[18px] p-4 flex flex-col gap-4 border backdrop-blur-md bg-white/[0.035] border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_32px_-20px_rgba(0,0,0,0.7)]">
@@ -36,6 +39,9 @@ function Column({
               onDeleteTask={onDeleteTask}
               onMoveTask={onMoveTask}
               onUpdatePriority={onUpdatePriority}
+              onAddSubtask={onAddSubtask}
+              onToggleSubtask={onToggleSubtask}
+              onDeleteSubtask={onDeleteSubtask}
             />
           ))
         )}
