@@ -1,15 +1,15 @@
-import { useState, useEffect } from "react";
-import Header from "./components/Header";
-import BoardToolbar from "./components/BoardToolbar";
-import Column from "./components/Column";
+import { useState, useEffect } from 'react';
+import Header from './components/Header';
+import BoardToolbar from './components/BoardToolbar';
+import Column from './components/Column';
 
-const STORAGE_KEY = "kanso-board-tasks";
-const VALID_PRIORITIES = ["low", "medium", "high"];
+const STORAGE_KEY = 'kanso-board-tasks';
+const VALID_PRIORITIES = ['low', 'medium', 'high'];
 
 const COLUMNS = [
-  { id: "todo", title: "To Do" },
-  { id: "in-progress", title: "In Progress" },
-  { id: "done", title: "Done" },
+  { id: 'todo', title: 'To Do' },
+  { id: 'in-progress', title: 'In Progress' },
+  { id: 'done', title: 'Done' },
 ];
 
 function App() {
@@ -23,30 +23,28 @@ function App() {
 
       return parsed.map((task) => ({
         ...task,
-        priority: VALID_PRIORITIES.includes(task.priority)
-          ? task.priority
-          : "medium",
+        priority: VALID_PRIORITIES.includes(task.priority) ? task.priority : 'medium',
       }));
     } catch {
       return [];
     }
   });
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     } catch {
-      // Ignore les erreurs si le stockage est plein ou bloqué par le navigateur
+      // Ignore les erreurs de stockage
     }
   }, [tasks]);
 
-  const handleAddTask = (title, priority = "medium") => {
+  const handleAddTask = (title, priority = 'medium') => {
     const newTask = {
       id: Date.now(),
       title,
-      status: "todo",
+      status: 'todo',
       priority,
     };
 
@@ -60,45 +58,44 @@ function App() {
   const handleEditTask = (taskId, newTitle) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, title: newTitle } : task,
-      ),
+        task.id === taskId ? { ...task, title: newTitle } : task
+      )
     );
   };
 
   const handleMoveTask = (taskId, newStatus) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, status: newStatus } : task,
-      ),
+        task.id === taskId ? { ...task, status: newStatus } : task
+      )
     );
   };
 
   const handleUpdatePriority = (taskId, newPriority) => {
     setTasks(
       tasks.map((task) =>
-        task.id === taskId ? { ...task, priority: newPriority } : task,
-      ),
+        task.id === taskId ? { ...task, priority: newPriority } : task
+      )
     );
   };
 
   const handleClearDone = () => {
-    setTasks(tasks.filter((task) => task.status !== "done"));
+    setTasks(tasks.filter((task) => task.status !== 'done'));
   };
 
-
   const totalTasks = tasks.length;
-  const completedTasks = tasks.filter((task) => task.status === "done").length;
+  const completedTasks = tasks.filter((task) => task.status === 'done').length;
   const progressPercentage =
     totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const isFiltering = normalizedQuery !== "";
+  const isFiltering = normalizedQuery !== '';
   const filteredTasks = isFiltering
     ? tasks.filter((task) => task.title.toLowerCase().includes(normalizedQuery))
     : tasks;
 
   return (
-    <div className="h-screen w-full bg-slate-900 text-white flex flex-col font-sans">
+    <div className="h-screen w-full flex flex-col font-sans tabular-nums antialiased bg-[#080B14] bg-[radial-gradient(900px_520px_at_6%_-12%,rgba(84,112,255,0.24),transparent_62%),radial-gradient(780px_480px_at_96%_-8%,rgba(255,120,170,0.13),transparent_62%)] text-[#E9EDF8]">
       <Header onAddTask={handleAddTask} />
 
       <BoardToolbar
@@ -114,7 +111,7 @@ function App() {
         <div className="flex gap-6 h-full items-start w-fit mx-auto">
           {COLUMNS.map((column, colIndex) => {
             const columnTasks = filteredTasks.filter(
-              (task) => task.status === column.id,
+              (task) => task.status === column.id
             );
 
             return (

@@ -6,23 +6,20 @@ function BoardToolbar({
   progressPercentage,
   onClearDone,
 }) {
-  const isAllDone = totalTasks > 0 && progressPercentage === 100;
-
   return (
-    <div className="bg-slate-900/60 border-b border-slate-800">
+    <div className="border-b backdrop-blur-md bg-[#0C1120]/45 border-white/[0.08]">
       <div className="px-6 py-3 flex justify-between items-center gap-4">
-
+        {/* Champ de recherche */}
         <div className="relative w-80">
           <svg
-            xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 20 20"
             fill="currentColor"
-            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#6A7394]"
           >
             <path
               fillRule="evenodd"
-              d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
               clipRule="evenodd"
+              d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z"
             />
           </svg>
 
@@ -32,35 +29,29 @@ function BoardToolbar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search tasks..."
             aria-label="Search tasks"
-            className="w-full bg-slate-800/90 border border-slate-700 rounded-lg pl-9 pr-8 py-1.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+            className="w-full border rounded-[12px] pl-9 pr-8 py-1.5 text-sm transition-all duration-200 focus:outline-none focus:ring-2 bg-white/[0.05] border-white/[0.10] text-[#E9EDF8] placeholder-[#6A7394] hover:border-white/[0.20] focus:border-[#7B93FF] focus:ring-[#7B93FF]/30"
           />
 
-          {searchQuery !== "" && (
+          {searchQuery !== '' && (
             <button
               type="button"
-              onClick={() => onSearchChange("")}
+              onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="text-slate-400 hover:text-white text-xs font-bold absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+              className="text-xs font-bold absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors duration-200 text-[#6A7394] hover:text-[#E9EDF8]"
             >
               ✕
             </button>
           )}
         </div>
 
-
+        {/* Progression + Clear Done */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400">Progress:</span>
-            <span className="font-mono text-slate-200 font-medium">
+            <span className="text-[#9099B8]">Progress:</span>
+            <span className="font-mono font-medium">
               {completedTasks} / {totalTasks} done
             </span>
-            <span
-              className={`font-mono font-semibold px-2 py-0.5 rounded-full border ${
-                isAllDone
-                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                  : "bg-slate-800 text-cyan-300 border-slate-700"
-              }`}
-            >
+            <span className="font-mono font-bold px-2.5 py-0.5 rounded-full border text-[#8FA3FF] bg-[#7B93FF]/[0.14] border-[#7B93FF]/25">
               {progressPercentage}%
             </span>
           </div>
@@ -69,7 +60,7 @@ function BoardToolbar({
             <button
               type="button"
               onClick={onClearDone}
-              className="text-xs font-medium text-slate-300 hover:text-rose-300 bg-slate-800 hover:bg-rose-500/10 border border-slate-700 hover:border-rose-500/30 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+              className="text-xs font-semibold border rounded-[12px] px-3 py-1.5 cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 text-[#9AA4C4] bg-white/[0.04] border-white/[0.12] hover:text-[#FF8A93] hover:bg-[#FF6B74]/[0.12] hover:border-[#FF6B74]/40 focus:ring-[#7B93FF]/30"
             >
               Clear Done
             </button>
@@ -77,14 +68,11 @@ function BoardToolbar({
         </div>
       </div>
 
-      <div className="h-1 w-full bg-slate-800 overflow-hidden">
+      {/* Jauge filaire */}
+      <div className="h-[4px] w-full overflow-hidden bg-white/[0.07]">
         <div
           style={{ width: `${progressPercentage}%` }}
-          className={`h-full transition-all duration-300 ${
-            isAllDone
-              ? "bg-gradient-to-r from-emerald-500 to-teal-400"
-              : "bg-gradient-to-r from-blue-500 to-cyan-400"
-          }`}
+          className="h-full rounded-full transition-all duration-500 bg-[linear-gradient(90deg,#3CC9E8_0%,#7B93FF_55%,#FF8FBF_100%)]"
         />
       </div>
     </div>
